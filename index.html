@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>パックコレクション</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<audio id="openSound" src="assets/sounds/open.mp3" preload="auto"></audio>
+<audio id="ssrSound"  src="assets/sounds/ssr.mp3" preload="auto"></audio>
+<div id="modal" class="modal hidden">
+  <img id="modalImg">
+</div>
+<body>
+
+<h1>📦 パックを開ける</h1>
+
+<div id="packScreen">
+  <img
+    id="pack"
+    src="assets/pack.png"
+    alt="パック"
+  >
+  <br>
+
+  <div id="result"></div>
+  <button onclick="showCollection()">コレクションを見る</button>
+</div>
+
+<div id="collectionScreen" style="display:none;">
+  <h2>🎴 コレクション</h2>
+  <div id="collection"></div>
+  <button onclick="showPack()">戻る</button>
+  <p id="progress" class="progress"></p>
+
+</div>
+
+<script src="main.js"></script>

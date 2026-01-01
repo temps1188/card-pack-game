@@ -1,0 +1,109 @@
+/* パック結果のカード画像サイズ */
+#result img {
+  width: 180px;
+  max-width: 90%;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* コレクション画面のカード */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 10px;
+}
+
+.grid .card {
+  width: 90px;
+  height: auto;
+  border-radius: 6px;
+}
+.card.unknown {
+  opacity: 0.6;
+  filter: blur(1px);
+}
+.progress {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+#pack {
+  width: 200px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+#pack.opening {
+  animation: shake 0.8s;
+}
+
+@keyframes shake {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(-5deg); }
+  40% { transform: rotate(5deg); }
+  60% { transform: rotate(-5deg); }
+  80% { transform: rotate(5deg); }
+  100% { transform: rotate(0deg); }
+}
+.drawn-card {
+  width: 200px;
+  animation: pop 0.4s ease-out;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+body.bg-n  { background: #f2f2f2; }
+body.bg-r  { background: #cfe8ff; }
+body.bg-sr { background: linear-gradient(135deg, #ffeaa7, #fab1a0); }
+body.bg-ssr {
+  background: linear-gradient(135deg, gold, orange, red);
+  animation: shine 1.5s infinite;
+}
+
+@keyframes shine {
+  0%   { filter: brightness(1); }
+  50%  { filter: brightness(1.2); }
+  100% { filter: brightness(1); }
+}
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+  animation: zoomIn 0.2s ease-out;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
